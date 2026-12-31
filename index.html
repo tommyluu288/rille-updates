@@ -60,21 +60,27 @@ nav.weg{opacity:0;visibility:hidden}
 #rund svg{position:absolute;left:50%;top:0;width:max(1500px,118vw);transform:translateX(-50%)}
 .handy{display:none}
 
-#tun{background:var(--schwarz);color:#fff}
-#tun .band{padding-top:clamp(20px,3vw,40px)}
-#tun header{max-width:1180px;display:grid;gap:16px;margin-bottom:clamp(36px,5vw,64px)}#tun header p{max-width:60ch;color:#e8d6cd}
+#testen{background:var(--schwarz);color:#fff}
+#testen .band{padding-top:clamp(20px,3vw,40px)}
+#testen header{display:grid;gap:16px}#testen header p{max-width:62ch;color:#e8d6cd}
+#wahlen{display:flex;flex-wrap:wrap;gap:12px 20px;margin-block:clamp(24px,3vw,36px) 18px}
+.wahl{display:flex;padding:4px;border-radius:26px;background:#38221a}
+.wahl button{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:none;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}.wahl button:hover{background:#523327}.wahl button[aria-pressed=true]{background:var(--etikett);color:var(--schwarz)}
+#monitor{position:relative;aspect-ratio:16/10;border:clamp(6px,1vw,12px) solid #000;border-radius:clamp(16px,2vw,24px);box-shadow:0 0 0 2px #6b5046;overflow:hidden;background:#3a1c36}
+#monitor>div{position:absolute;inset:0}
+.hinweis{margin-top:18px;font-weight:650}
+.fein{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(24px,4vw,56px);margin:28px auto 0;padding:0;list-style:none;font-size:15px;color:#d9c4ba}
+[hidden]{display:none!important}
+
+#tun{background:var(--etikett)}
+#tun header{max-width:1180px;display:grid;gap:16px;margin-bottom:clamp(36px,5vw,64px)}#tun header p{max-width:60ch}
 .szene{display:grid;grid-template-columns:minmax(0,1.900fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(44px,6vw,80px)}
 .szene.um{grid-template-columns:minmax(0,1fr) minmax(0,1.900fr)}.szene.um .schirm{order:2}
 .schirm{border-radius:14px;overflow:hidden;padding-bottom:5%}
 .schirm>div{aspect-ratio:880/268}
-.szene>div:last-child{display:grid;gap:12px}.szene p{color:#e8d6cd}
-.mehr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin:0 auto;padding:clamp(28px,4vw,44px) 0 0;border-top:1px solid #5a3a2e;list-style:none}
-.mehr b{display:block;margin-bottom:4px;font-size:18px}.mehr li{color:#e8d6cd}.mehr b{color:#fff}
-
-#aussehen{background:var(--etikett)}
-#aussehen ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px);padding:0;list-style:none;text-align:center;font-weight:700}
-#aussehen img{display:block;width:100%;height:auto}
-#aussehen .hin{max-width:60ch;margin:14px 0 0}
+.szene>div:last-child{display:grid;gap:12px}
+.mehr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin:0 auto;padding:clamp(28px,4vw,44px) 0 0;border-top:2px solid var(--schwarz);list-style:none}
+.mehr b{display:block;margin-bottom:4px;font-size:18px}
 
 #apps{background:var(--weiss)}
 .apps{display:grid;margin-top:clamp(24px,3vw,40px)}
@@ -117,13 +123,15 @@ footer .klein{max-width:72ch;color:#d9c4ba}
  #netz .zwei{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:700px){
- #aussehen ul{grid-template-columns:minmax(0,1fr);gap:24px}#aussehen li{max-width:440px;width:100%;margin-inline:auto}
  #start ol{grid-template-columns:minmax(0,1fr)}
  .app{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:619px){
  #insel{aspect-ratio:480/216}
  .schirm>div{aspect-ratio:344/232}
+ #monitor{aspect-ratio:350/530}
+ .wahl{width:100%}.wahl button{flex:1;padding:0 8px}
+ .fein{grid-template-columns:minmax(0,1fr)}
  nav{position:relative;inset:auto}
  #kopf h1{max-width:none;font-size:clamp(25px,7.600vw,40px)}
  #kopf .text{padding-top:14px}
@@ -139,20 +147,39 @@ footer .klein{max-width:72ch;color:#d9c4ba}
  <div id="insel" data-szene=""></div>
  <nav>
   <div><a id="marke" href="#kopf"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16"/><circle cx="16" cy="16" r="7" fill="#ffd9a0"/><circle cx="16" cy="16" r="2"/></svg>Rille</a>
-   <a class="weg" href="#tun"><span lang="de">Funktionen</span><span lang="en">Features</span></a><a class="weg" href="#start"><span lang="de">Installieren</span><span lang="en">Install</span></a></div>
+   <a class="weg" href="#testen"><span lang="de">Ausprobieren</span><span lang="en">Try it</span></a><a class="weg" href="#start"><span lang="de">Installieren</span><span lang="en">Install</span></a></div>
   <div id="wahl" role="group" aria-label="Sprache / Language"><button id="de" type="button">Deutsch</button><button id="en" type="button">English</button></div>
  </nav>
  <div class="text">
   <h1><span lang="de">Der Plattenspieler am oberen Rand deines Macs</span><span lang="en">The record player at the top of your Mac</span></h1>
   <p><span lang="de">Rille zeigt den laufenden Song als drehende Schallplatte. Fahr mit der Maus nach oben, und du kannst pausieren, spulen und die nächste Playlist aussuchen.</span><span lang="en">Rille shows the song you’re playing as a spinning record. Move your mouse to the top of the screen to pause, skip around or pick the next playlist.</span></p>
   <a class="laden" href="https://github.com/tommyluu288/rille-updates/releases/latest/download/Rille.dmg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3h3v9.200l3.400-3.400 2.100 2.100-7 7-7-7 2.100-2.100 3.400 3.400zM4 19h16v2.500H4z"/></svg><span lang="de">Kostenlos für Mac laden</span><span lang="en">Download free for Mac</span></a>
-  <small><span lang="de">macOS 13 oder neuer, Apple- und Intel-Chips, 1 MB. Beim ersten Öffnen braucht es <a href="#start">einen Schritt mehr</a>.</span><span lang="en">macOS 13 or later, Apple and Intel chips, 1 MB. The first launch takes <a href="#start">one extra step</a>.</span></small>
+  <small><span lang="de">macOS 13 oder neuer, Apple- und Intel-Chips, 1,4 MB. Beim ersten Öffnen braucht es <a href="#start">einen Schritt mehr</a>.</span><span lang="en">macOS 13 or later, Apple and Intel chips, 1.4 MB. The first launch takes <a href="#start">one extra step</a>.</span></small>
   <small class="handy"><span lang="de">Rille läuft nur auf dem Mac. Öffne diese Seite dort zum Laden.</span><span lang="en">Rille only runs on a Mac. Open this page there to download it.</span></small>
  </div>
  <div id="rund" aria-hidden="true"><svg viewBox="0 0 1500 1500"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset=".3" stop-color="#ffb08f" stop-opacity="0"/><stop offset=".4" stop-color="#ffb08f" stop-opacity=".34"/><stop offset=".47" stop-color="#ffb08f" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="#fff" stop-opacity=".13"/><stop offset=".74" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="750" cy="750" r="750" fill="#140a07"/><circle cx="750" cy="750" r="745" fill="url(#g1)"/><g id="ringe" fill="none" stroke="#140a07" stroke-width="3"></g><circle cx="750" cy="750" r="746" fill="none" stroke="#ffb08f" stroke-opacity=".5" stroke-width="2"/></svg></div>
 </header>
 
 <main>
+<section id="testen"><div class="band">
+ <header><h2><span lang="de">Jetzt auch auf dem Sperrbildschirm</span><span lang="en">Now on your lock screen too</span></h2>
+ <p><span lang="de">Ist der Mac gesperrt, liegt die Platte als kleine Karte unter der Uhr. Ein Klick macht sie groß, mit Playlists, mitlaufendem Songtext und einer Wiedergabeliste zum Umsortieren.</span><span lang="en">When your Mac is locked, the record sits on a small card below the clock. Click it for the full view with playlists, lyrics that follow along and a queue you can reorder.</span></p></header>
+ <div id="wahlen">
+  <div class="wahl" role="group" aria-label="Bildschirm / Screen" data-wahl="ort"><button type="button" id="w-sperre" data-wert="sperre" aria-pressed="true"><span lang="de">Gesperrt</span><span lang="en">Locked</span></button><button type="button" id="w-tisch" data-wert="tisch" aria-pressed="false"><span lang="de">Schreibtisch</span><span lang="en">Desktop</span></button></div>
+  <div class="wahl" role="group" aria-label="Aussehen / Look" data-wahl="aussehen"><button type="button" id="w-platte" data-wert="platte" aria-pressed="true"><span lang="de">Platte</span><span lang="en">Record</span></button><button type="button" id="w-huelle" data-wert="huelle" aria-pressed="false"><span lang="de">Hülle</span><span lang="en">Sleeve</span></button><button type="button" id="w-cover" data-wert="cover" aria-pressed="false">Cover</button></div>
+  <div class="wahl" role="group" aria-label="Design" data-wahl="design"><button type="button" id="w-farben" data-wert="farben" aria-pressed="true"><span lang="de">Farben vom Cover</span><span lang="en">Cover colours</span></button><button type="button" id="w-glas" data-wert="glas" aria-pressed="false">Liquid Glass</button></div>
+ </div>
+ <div id="monitor"><div id="m-sperre"></div><div id="m-tisch" hidden></div></div>
+ <p class="hinweis" data-ort="sperre"><span lang="de">Klick auf die Karte. Danach kannst du Songs in der Liste verschieben oder den Songtext mitlaufen lassen.</span><span lang="en">Click the card. Then drag songs around in the queue or let the lyrics follow along.</span></p>
+ <p class="hinweis" data-ort="tisch" hidden><span lang="de">Die Insel klappt zu, wenn die Maus sie verlässt, und wieder auf, wenn sie zurückkommt.</span><span lang="en">The island closes when your mouse leaves it and opens again when it comes back.</span></p>
+ <ul class="fein">
+  <li><span lang="de">Das echte Liquid Glass gibt es ab macOS 26, davor zeigt Rille Milchglas. Hier im Browser ist es nachgebildet.</span><span lang="en">Real Liquid Glass needs macOS 26. Earlier versions show frosted glass. This page imitates it in the browser.</span></li>
+  <li><span lang="de">Umsortieren geht mit Apple Music. Suche und Dateiablage gibt es gesperrt absichtlich nicht.</span><span lang="en">Reordering works with Apple Music. Search and the file shelf are left out on purpose while the Mac is locked.</span></li>
+  <li><span lang="de">Apple sieht Apps auf dem Sperrbildschirm nicht offiziell vor. Nach einem großen macOS-Update kann dieser Teil ausfallen, bis Rille nachzieht.</span><span lang="en">Apple doesn’t officially support apps on the lock screen. After a major macOS update this part may stop working until Rille catches up.</span></li>
+  <li><span lang="de">Die Suche nach Songtexten ist anfangs aus. Schaltest du sie ein, gehen Titel, Künstler und Länge jedes Songs an lrclib.net.</span><span lang="en">Lyrics search is off at first. Once you turn it on, the title, artist and length of each song go to lrclib.net.</span></li>
+ </ul>
+</div></section>
+
 <section id="tun"><div class="band">
  <header><h2><span lang="de">Klein, bis du sie brauchst</span><span lang="en">Small until you need it</span></h2>
  <p><span lang="de">Zugeklappt ist Rille ein schmaler schwarzer Streifen in der Mitte der Menüleiste, bei neueren MacBooks rund um die Kamera. Unter der Maus klappt er auf. Probier es oben auf dieser Seite aus, das ist die echte Oberfläche mit erfundenen Songs und ohne Ton.</span><span lang="en">Closed, Rille is a slim black strip in the middle of the menu bar, wrapped around the camera on newer MacBooks. It opens under your mouse. Try it at the top of this page: that’s the real interface with made-up songs and no sound.</span></p></header>
@@ -161,24 +188,21 @@ footer .klein{max-width:72ch;color:#d9c4ba}
   <div><h3><span lang="de">Deine Playlists sind schon da</span><span lang="en">Your playlists are right there</span></h3>
   <p><span lang="de">Such nach Songs, pinn deine liebsten Playlists oben an und schau nach, was als Nächstes läuft. Apple Music musst du dafür nicht nach vorn holen.</span><span lang="en">Search for songs, pin your favourite playlists to the top and see what’s up next, without bringing Apple Music to the front.</span></p></div></article>
 
- <article class="szene um"><div class="schirm" style="background:var(--etikett)"><div data-szene="ablage"></div></div>
+ <article class="szene um"><div class="schirm" style="background:var(--schwarz)"><div data-szene="ablage"></div></div>
   <div><h3><span lang="de">Dateien kurz ablegen</span><span lang="en">A shelf for your files</span></h3>
   <p><span lang="de">Zieh Dateien nach oben auf Rille und hol sie später im richtigen Fenster wieder heraus. Von dort gehen sie auch per AirDrop weiter.</span><span lang="en">Drag files up onto Rille and pull them out again later, in the window where you need them. You can AirDrop them from there too.</span></p></div></article>
 
+ <article class="szene"><div class="schirm" style="background:var(--tomate)"><div data-szene="ton"></div></div>
+  <div><h3><span lang="de">Lautsprecher direkt wechseln</span><span lang="en">Switch speakers on the spot</span></h3>
+  <p><span lang="de">Schick die Musik aus der Insel auf Kopfhörer oder andere Lautsprecher. Mit Apple Music stehen dort auch AirPlay-Geräte.</span><span lang="en">Send the music to headphones or other speakers from the island. With Apple Music, AirPlay devices show up there too.</span></p></div></article>
+
  <ul class="mehr">
   <li><b><span lang="de">Vorschau beim Songwechsel</span><span lang="en">Preview on song change</span></b><span lang="de">Kommt ein neuer Song, zeigt Rille kurz Cover, Titel und Künstler.</span><span lang="en">When a new song starts, Rille briefly shows its cover, title and artist.</span></li>
-  <li><b><span lang="de">Farben vom Cover</span><span lang="en">Colours from the cover</span></b><span lang="de">Hintergrund und Licht hinter der Platte richten sich nach dem Album.</span><span lang="en">The background and the glow behind the record follow the album art.</span></li>
   <li><b><span lang="de">Klick auf die Platte</span><span lang="en">Click the record</span></b><span lang="de">Die Musik hält an und der Tonarm geht zurück auf seine Ablage.</span><span lang="en">The music pauses and the tonearm returns to its rest.</span></li>
- </ul>
-</div></section>
-
-<section id="aussehen"><div class="band">
- <h2><span lang="de">Drei Ansichten, drei Größen</span><span lang="en">Three looks, three sizes</span></h2>
- <p class="hin"><span lang="de">Beides stellst du über das Platten-Symbol in der Menüleiste ein.</span><span lang="en">Set both from the disc icon in the menu bar.</span></p>
- <ul>
-  <li><img src="bilder/platte.webp" width="960" height="432" alt=""><span lang="de">Platte mit Tonarm</span><span lang="en">Record with tonearm</span></li>
-  <li><img src="bilder/huelle.webp" width="960" height="432" alt=""><span lang="de">Hülle mit Platte</span><span lang="en">Sleeve with record</span></li>
-  <li><img src="bilder/cover.webp" width="960" height="432" alt=""><span lang="de">Nur Cover</span><span lang="en">Cover only</span></li>
+  <li><b><span lang="de">Farben vom Cover</span><span lang="en">Colours from the cover</span></b><span lang="de">Hintergrund und Licht hinter der Platte richten sich nach dem Album.</span><span lang="en">The background and the glow behind the record follow the album art.</span></li>
+  <li><b><span lang="de">Drei Größen</span><span lang="en">Three sizes</span></b><span lang="de">Klein, mittel oder groß stellst du über das Platten-Symbol in der Menüleiste ein.</span><span lang="en">Pick small, medium or large from the disc icon in the menu bar.</span></li>
+  <li><b><span lang="de">Bildschirm bleibt an</span><span lang="en">The screen stays on</span></b><span lang="de">Läuft Musik in der großen Ansicht, geht der gesperrte Bildschirm bis zu einer Stunde lang nicht aus.</span><span lang="en">While music plays in the full view, the locked screen stays on for up to an hour.</span></li>
+  <li><b><span lang="de">Alles abschaltbar</span><span lang="en">Turn off what you don’t want</span></b><span lang="de">Vorschau und Sperrbildschirm lassen sich im Menü einzeln ausschalten.</span><span lang="en">The preview and the lock screen card each have a switch in the menu.</span></li>
  </ul>
 </div></section>
 
@@ -214,6 +238,7 @@ footer .klein{max-width:72ch;color:#d9c4ba}
  <ul>
   <li><b><span lang="de">Updates</span><span lang="en">Updates</span></b><span lang="de">Einmal am Tag schaut Rille bei GitHub nach einer neuen Version. Installiert wird sie erst, wenn du sie anklickst.</span><span lang="en">Rille checks GitHub for a new version once a day. It’s installed only when you click it.</span></li>
   <li><b><span lang="de">Fehlende Cover</span><span lang="en">Missing covers</span></b><span lang="de">Gibt eine App kein Cover weiter, sucht Rille es mit Titel und Künstler bei iTunes.</span><span lang="en">If an app doesn’t share its cover, Rille looks it up on iTunes by title and artist.</span></li>
+  <li><b><span lang="de">Songtexte</span><span lang="en">Lyrics</span></b><span lang="de">Nur wenn du die Suche einschaltest, holt Rille Texte von <a href="https://lrclib.net">lrclib.net</a>, einer freien Sammlung im Internet.</span><span lang="en">Only if you turn the search on, Rille gets lyrics from <a href="https://lrclib.net">lrclib.net</a>, a free online collection.</span></li>
   <li><b>Spotify</b><span lang="de">Deine Spotify-Playlists lädt Rille erst, nachdem du dich selbst verbunden hast.</span><span lang="en">Rille loads your Spotify playlists only after you connect your account yourself.</span></li>
  </ul>
 </div></div></section>
@@ -232,10 +257,18 @@ const wurzel=document.documentElement,$=i=>document.getElementById(i);
 $('ringe').innerHTML=Array.from({length:30},(_,i)=>`<circle cx="750" cy="750" r="${732-i*13}"/>`).join('');
 // Jede Vorführung ist die Oberfläche der App in einem eigenen Rahmen. Außerhalb des Bildes steht sie still.
 const blick=new IntersectionObserver(es=>{for(const e of es)e.target.firstChild?.contentWindow?.postMessage({sichtbar:e.isIntersecting},'*')});
-const namen={de:{'':'Rille zum Ausprobieren',liste:'Bibliothek von Rille',ablage:'Dateiablage von Rille'},en:{'':'Try Rille',liste:'Rille library',ablage:'Rille file shelf'}};
+const namen={de:{'':'Rille zum Ausprobieren',liste:'Bibliothek von Rille',ablage:'Dateiablage von Rille',ton:'Lautsprecherauswahl von Rille'},en:{'':'Try Rille',liste:'Rille library',ablage:'Rille file shelf',ton:'Rille speaker picker'}};
+// Der große Bildschirm zum Ausprobieren: Sperrbildschirm oder Schreibtisch, beide mit derselben Wahl
+const wahl={ort:'sperre',aussehen:'platte',design:'farben'};let zuSehen=true;
+const sag=(o,m)=>$('m-'+o).firstChild?.contentWindow?.postMessage(m,'*'),kleid=o=>{sag(o,{aussehen:wahl.aussehen,design:wahl.design});sag(o,{sichtbar:zuSehen&&o===wahl.ort})};
+function monitor(){for(const o of['sperre','tisch']){const d=$('m-'+o),da=o===wahl.ort;d.hidden=!da;if(da&&!d.firstChild){const f=document.createElement('iframe'),s=wurzel.lang;f.title=s==='de'?(o==='sperre'?'Sperrbildschirm zum Ausprobieren':'Schreibtisch mit Insel zum Ausprobieren'):(o==='sperre'?'Try the lock screen':'Try the desktop island');f.src=o==='sperre'?'sperre.html#'+s:'insel.html#tisch-'+s;f.onload=()=>kleid(o);d.append(f)}else kleid(o)}
+ for(const h of document.querySelectorAll('.hinweis'))h.hidden=h.dataset.ort!==wahl.ort}
+$('wahlen').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.parentElement;wahl[g.dataset.wahl]=b.dataset.wert;for(const x of g.children)x.setAttribute('aria-pressed',x===b);monitor()};
+const monitorBlick=new IntersectionObserver(es=>{zuSehen=es.at(-1).isIntersecting;for(const o of['sperre','tisch'])kleid(o)});monitorBlick.observe($('monitor'));
 function zeige(s){document.querySelector('nav').classList.remove('weg');wurzel.lang=s;for(const i of['de','en'])$(i).setAttribute('aria-pressed',i===s);
  for(const d of document.querySelectorAll('[data-szene]')){const f=document.createElement('iframe'),n=d.dataset.szene;f.title=namen[s][n];f.src='insel.html#'+n+'-'+s;
-  f.onload=()=>{blick.unobserve(d);blick.observe(d)};d.replaceChildren(f)}}
+  f.onload=()=>{blick.unobserve(d);blick.observe(d)};d.replaceChildren(f)}
+ for(const o of['sperre','tisch'])$('m-'+o).replaceChildren();monitor()}
 for(const i of['de','en'])$(i).onclick=()=>{if(wurzel.lang===i)return;try{localStorage.setItem('rille-sprache',i)}catch{}zeige(i)};
 zeige(wurzel.lang);
 addEventListener('message',e=>{if(typeof e.data?.breit==='boolean'&&e.source===$('insel').firstChild?.contentWindow)document.querySelector('nav').classList.toggle('weg',e.data.breit)});
